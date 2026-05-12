@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechWave Podcast</title>
+  <link rel="icon" type="image/png" href="assets/hero-circle.png">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #160625;
+      --band: #240b39;
+      --card: #2b0c49;
+      --muted: #b7a8c8;
+      --white: #fff;
+      --green: #00ff88;
+      --pink: #f000d8;
+      --violet: #9f18ff;
+      --yellow: #fff346;
+      --line: rgba(255, 255, 255, .12);
+      --gradient: linear-gradient(135deg, #fff34b 0%, #ff3d83 50%, #b700ff 100%);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: calc(100% - 48px);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      font-weight: 900;
+      line-height: 1;
+      color: #fff;
+    }
+
+    .brand span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    header {
+      height: 92px;
+      border-bottom: 1px solid var(--line);
+      background: #160625;
+    }
+
+    .nav {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 42px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      color: #eee7f8;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .hamburger {
+      display: none;
+      color: #fff;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 16px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(240, 0, 216, .25);
+    }
+
+    .btn-gradient {
+      background: var(--gradient);
+      color: #fff;
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--green);
+      color: var(--green);
+      background: transparent;
+    }
+
+    .hero {
+      min-height: 760px;
+      padding: 106px 0 120px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(79, 23, 141, .45), transparent 32%),
+        url("assets/hero-bg.png") center 105px / 100% auto no-repeat;
+    }
+
+    .hero-orb {
+      position: relative;
+      width: 350px;
+      margin: 0 auto 52px;
+    }
+
+    .hero-mic {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 117px;
+      height: 175px;
+      transform: translate(-50%, -50%);
+      object-fit: contain;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 18px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #061f14;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 10px 24px rgba(0, 255, 136, .25);
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      line-height: 1;
+      margin-bottom: 14px;
+      font-weight: 900;
+    }
+
+    .hero p {
+      color: #cdc2d9;
+      font-size: 18px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-actions img,
+    .footer-link img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .about {
+      padding: 28px 0 120px;
+      background: var(--bg);
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 48px;
+      line-height: 1.05;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .about-text {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      color: #c7bdd2;
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-top: 76px;
+      padding-top: 78px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--green);
+      font-size: 48px;
+      line-height: 1;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .stat span {
+      color: #d0c4dc;
+      font-size: 16px;
+      text-transform: uppercase;
+    }
+
+    .choose {
+      padding: 126px 0;
+      background: var(--band);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-auto-rows: minmax(210px, auto);
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border-radius: 34px;
+      padding: 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 220px;
+    }
+
+    .feature-card.tall {
+      grid-row: span 2;
+      min-height: 460px;
+    }
+
+    .feature-card.wide {
+      grid-column: span 2;
+    }
+
+    .feature-card img {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+      margin-bottom: 24px;
+    }
+
+    .feature-card h3,
+    .episode-card h3,
+    .host-info h3 {
+      font-size: 26px;
+      line-height: 1.15;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .feature-card p,
+    .episode-card p,
+    .host-info p {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .episodes {
+      padding: 126px 0 94px;
+      background: var(--bg);
+    }
+
+    .episode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 54px;
+    }
+
+    .episode-card {
+      overflow: hidden;
+      border-radius: 22px;
+      background: var(--card);
+    }
+
+    .episode-media {
+      position: relative;
+      height: 220px;
+      background-image: url("assets/episode-1.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .episode-card:nth-child(1) .episode-media {
+      background-image: url("assets/episode-1.png");
+    }
+
+    .episode-card:nth-child(2) .episode-media {
+      background-image: url("assets/episode-2.png");
+    }
+
+    .episode-card:nth-child(3) .episode-media {
+      background-image: url("assets/episode-3.png");
+    }
+
+    .play {
+      display: none;
+    }
+
+    .play::after {
+      content: "";
+      position: absolute;
+      left: 30px;
+      top: 23px;
+      border-left: 22px solid white;
+      border-top: 14px solid transparent;
+      border-bottom: 14px solid transparent;
+    }
+
+    .episode-body {
+      padding: 26px 26px 28px;
+    }
+
+    .duration {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 26px;
+      color: var(--green);
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .duration img {
+      width: 17px;
+      height: 17px;
+    }
+
+    .host {
+      padding: 0 0 94px;
+      background: var(--bg);
+    }
+
+    .host-card {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-top: 48px;
+      padding: 42px;
+      border-radius: 34px;
+      background: var(--card);
+    }
+
+    .host-card > img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .socials a {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 50%;
+    }
+
+    .socials img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    footer {
+      min-height: 412px;
+      display: flex;
+      align-items: center;
+      background: #241036 url("assets/footer-bg.png") center / cover no-repeat;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 76px;
+      margin-bottom: 34px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 46px;
+      flex-wrap: wrap;
+      color: #c9bbd8;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .copyright {
+      color: #b7a8c8;
+      font-size: 16px;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 992px) {
+      .container {
+        width: calc(100% - 32px);
+        max-width: 680px;
+      }
+
+      header {
+        height: 76px;
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .logo {
+        font-size: 28px;
+      }
+
+      .nav-links,
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .hero {
+        min-height: 640px;
+        padding: 74px 0 84px;
+        background-position: center 86px;
+        background-size: auto 300px;
+      }
+
+      .hero-orb {
+        width: 240px;
+        margin-bottom: 40px;
+      }
+
+      .badge {
+        top: 6px;
+        right: 0;
+        padding: 7px 13px;
+        font-size: 12px;
+      }
+
+      .hero h1,
+      .section-title {
+        font-size: 38px;
+      }
+
+      .hero p,
+      .about-text,
+      .feature-card p,
+      .episode-card p,
+      .host-info p {
+        font-size: 15px;
+      }
+
+      .hero p,
+      .about-text {
+        max-width: 380px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .about {
+        padding: 10px 0 76px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 46px;
+        padding-top: 48px;
+      }
+
+      .stat strong {
+        font-size: 38px;
+      }
+
+      .choose,
+      .episodes {
+        padding: 76px 0;
+      }
+
+      .feature-grid,
+      .episode-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-card,
+      .feature-card.tall,
+      .feature-card.wide {
+        grid-column: auto;
+        grid-row: auto;
+        min-height: auto;
+        border-radius: 24px;
+        padding: 30px;
+      }
+
+      .episode-media {
+        height: 210px;
+      }
+
+      .host {
+        padding-bottom: 76px;
+      }
+
+      .host-card {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 28px;
+        padding: 32px;
+      }
+
+      .socials {
+        justify-content: center;
+      }
+
+      footer {
+        min-height: 330px;
+      }
+
+      .footer-logo {
+        font-size: 48px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        width: calc(100% - 28px);
+        max-width: 440px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        min-width: 210px;
+      }
+
+      .stats {
+        gap: 38px 18px;
+      }
+
+      .stat strong {
+        font-size: 32px;
+      }
+
+      .stat span {
+        font-size: 12px;
+      }
+
+      .feature-card h3,
+      .episode-card h3,
+      .host-info h3 {
+        font-size: 23px;
+      }
+
+      .section-title {
+        font-size: 34px;
+      }
+
+      .episode-media {
+        height: 190px;
+      }
+
+      .footer-links {
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container nav" aria-label="Primary navigation">
+      <a class="brand logo" href="#">Tech<span>Wave</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#episodes">Episodes</a>
+        <a href="#host">Host</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-gradient" href="#subscribe">Subscribe <span aria-hidden="true">-&gt;</span></a>
+        <span class="hamburger" role="img" aria-label="Menu">&#9776;</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-orb">
+          <img src="assets/hero-circle.png" alt="TechWave microphone artwork">
+          <img class="hero-mic" src="assets/microphone.png" alt="">
+          <span class="badge">NEW</span>
+        </div>
+        <h1>TechWave</h1>
+        <p>Your daily dose of tech insights, productivity hacks, and personal growth</p>
+        <div class="hero-actions">
+          <a class="btn btn-gradient" href="#episodes"><img src="assets/spotify.png" alt=""> Listen On Spotify</a>
+          <a class="btn btn-outline" href="#subscribe"><img src="assets/message.png" alt=""> Subscribe</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container">
+        <h2 class="section-title">About The Podcast</h2>
+        <div class="about-text">
+          <p>TechWave is your go-to podcast for staying ahead in the fast-paced world of technology. We break down complex topics into digestible insights, explore productivity strategies that actually work, and share stories of personal growth from industry leaders.</p>
+          <p>&nbsp;</p>
+          <p>Join thousands of young professionals and tech enthusiasts who start their day with TechWave.</p>
+        </div>
+        <div class="stats" aria-label="Podcast statistics">
+          <div class="stat"><strong>150K+</strong><span>Monthly Listeners</span></div>
+          <div class="stat"><strong>200+</strong><span>Episodes Published</span></div>
+          <div class="stat"><strong>4.9★</strong><span>Average Rating</span></div>
+          <div class="stat"><strong>50+</strong><span>Industry Experts</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="choose">
+      <div class="container">
+        <h2 class="section-title">Why Choose TechWave</h2>
+        <div class="feature-grid">
+          <article class="feature-card tall">
+            <img src="assets/headphone.png" alt="">
+            <h3>Premium Audio Quality</h3>
+            <p>Experience crystal-clear sound with professional-grade recording equipment and expert audio engineering. Every episode is mastered for optimal listening across all devices and platforms.</p>
+          </article>
+          <article class="feature-card wide">
+            <img src="assets/device.png" alt="">
+            <h3>Mobile Friendly</h3>
+            <p>Listen on the go with seamless mobile experience and offline downloads.</p>
+          </article>
+          <article class="feature-card wide">
+            <img src="assets/location.png" alt="">
+            <h3>Global Community</h3>
+            <p>Connect with tech enthusiasts from over 120 countries worldwide.</p>
+          </article>
+          <article class="feature-card wide">
+            <img src="assets/microphone.png" alt="">
+            <h3>Exclusive Interviews</h3>
+            <p>Get unprecedented access to industry titans, startup founders, and tech visionaries. Our host secures exclusive conversations you won't find anywhere else, diving deep into their journeys, failures, and success strategies.</p>
+          </article>
+          <article class="feature-card">
+            <img src="assets/resource.png" alt="">
+            <h3>Rich Resources</h3>
+            <p>Access show notes, transcripts, and additional learning materials for every episode.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="episodes" id="episodes">
+      <div class="container">
+        <h2 class="section-title">Featured Episodes</h2>
+        <div class="episode-grid">
+          <article class="episode-card">
+            <div class="episode-media"><span class="play" aria-hidden="true"></span></div>
+            <div class="episode-body">
+              <h3>The Future of AI in Everyday Life</h3>
+              <p>Exploring how artificial intelligence is transforming our daily routines and what to expect in the next decade.</p>
+              <span class="duration"><img src="assets/clock.png" alt="">42 min</span>
+            </div>
+          </article>
+          <article class="episode-card">
+            <div class="episode-media"><span class="play" aria-hidden="true"></span></div>
+            <div class="episode-body">
+              <h3>Building Better Habits for Remote Work</h3>
+              <p>Practical strategies for staying productive and maintaining work-life balance in a remote environment.</p>
+              <span class="duration"><img src="assets/clock.png" alt="">35 min</span>
+            </div>
+          </article>
+          <article class="episode-card">
+            <div class="episode-media"><span class="play" aria-hidden="true"></span></div>
+            <div class="episode-body">
+              <h3>Career Growth in Tech: A Roadmap</h3>
+              <p>Expert advice on navigating your tech career from junior developer to senior leadership roles.</p>
+              <span class="duration"><img src="assets/clock.png" alt="">51 min</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="host" id="host">
+      <div class="container">
+        <h2 class="section-title">Meet The Host</h2>
+        <article class="host-card">
+          <img src="assets/host.png" alt="Alex Kumar">
+          <div class="host-info">
+            <h3>Alex Kumar</h3>
+            <p>Tech entrepreneur, productivity expert, and lifelong learner. Alex has been in the tech industry for over 10 years, working with startups and Fortune 500 companies. Through TechWave, Alex shares insights from industry leaders and practical advice for anyone looking to grow in tech.</p>
+            <div class="socials">
+              <a href="#" aria-label="LinkedIn"><img src="assets/linkedin.png" alt=""></a>
+              <a href="#" aria-label="X"><img src="assets/x.png" alt=""></a>
+              <a href="#" aria-label="Instagram"><img src="assets/instagram.png" alt=""></a>
+              <a href="#" aria-label="YouTube"><img src="assets/youtube.png" alt=""></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="subscribe">
+    <div class="container">
+      <div class="brand footer-logo">Tech<span>Wave</span></div>
+      <div class="footer-links">
+        <a class="footer-link" href="#"><img src="assets/spotify.png" alt="">Spotify</a>
+        <a class="footer-link" href="#"><img src="assets/apple-podcast.png" alt="">Apple Podcasts</a>
+        <a class="footer-link" href="#"><img src="assets/youtube-podcast.png" alt="">YouTube</a>
+        <a class="footer-link" href="#"><img src="assets/twitter.png" alt="">Twitter</a>
+      </div>
+      <p class="copyright">© 2026 TechWave Podcast. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
